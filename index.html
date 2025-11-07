@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Untuk Kamu 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffe6f0, #ffd1dc);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      color: #ff69b4;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-top: 100px;
+      font-size: 28px;
+    }
+
+    .btn {
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 25px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 192, 203, 0.8);
+    }
+
+    .btn:hover {
+      background-color: #ff9bb3;
+      transform: scale(1.05);
+    }
+
+    .question-container {
+      margin-top: 60px;
+    }
+
+    .petal {
+      position: fixed;
+      top: -10px;
+      background-color: pink;
+      border-radius: 50%;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">1. Apakah yang baca tulisan ini adalah orang tercantik di dunia?</h1>
+  <div class="question-container">
+    <button class="btn" onclick="checkAnswer(1, 'a')">a. iyadonggg</button>
+    <button class="btn" onclick="checkAnswer(1, 'b')">b. engga ah aku jeyek&gt;:(</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "1. Apakah yang baca tulisan ini adalah orang tercantik di dunia?",
+        answers: {
+          a: "iyadonggg",
+          b: "engga ah aku jeyek>:(",
+        },
+        correct: "a",
+      },
+      {
+        text: "2. Apa yang baca tulisan ini sudah puas dengan pasangannya?",
+        answers: {
+          a: "belum, huekk",
+          b: "of course i am :)",
+        },
+        correct: "b",
+      },
+      {
+        text: "3. Apa kalian berdua sudah memasangkan earphone di telinga kalian?",
+        answers: {
+          a: "udahh dongg",
+          b: "gmw mls",
+        },
+        correct: "a",
+      },
+    ];
+
+    let currentQuestion = 0;
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("question").textContent = q.text;
+      const container = document.querySelector(".question-container");
+      container.innerHTML = `
+        <button class=\"btn\" onclick=\"checkAnswer(${currentQuestion + 1}, 'a')\">a. ${q.answers.a}</button>
+        <button class=\"btn\" onclick=\"checkAnswer(${currentQuestion + 1}, 'b')\">b. ${q.answers.b}</button>
+      `;
+    }
+
+    function checkAnswer(number, choice) {
+      const correct = questions[currentQuestion].correct;
+      if (choice === correct) {
+        if (currentQuestion === 2) {
+          window.open("https://open.spotify.com/track/0WQiDwKJclirSYG9v5tayI?si=feb1950c81904ce9", "_blank");
+        } else {
+          currentQuestion++;
+          showQuestion();
+        }
+      } else {
+        alert("Awww salahh 😭 balik lagi ke awal yaa~");
+        currentQuestion = 0;
+        showQuestion();
+      }
+    }
+
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      const size = Math.random() * 10 + 8;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.6}px`;
+      petal.style.left = `${Math.random() * 100}vw`;
+      petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 10000);
+    }
+
+    setInterval(createPetal, 300);
+  </script>
+</body>
+</html>
